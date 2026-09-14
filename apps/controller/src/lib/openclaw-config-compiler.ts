@@ -1,3 +1,4 @@
+import type { ModelProviderModelEntry } from "@nexu/shared";
 import type { OpenClawConfig } from "@nexu/shared";
 import { openclawConfigSchema } from "@nexu/shared";
 import type { ControllerEnv } from "../app/env.js";
@@ -55,21 +56,26 @@ function getDesktopSelectedModel(config: NexuConfig): string | null {
     : null;
 }
 
-function buildModelEntry(id: string, name?: string) {
+function buildModelEntry(
+  id: string,
+  name?: string,
+  metadata?: Partial<ModelProviderModelEntry>,
+) {
   return {
     id,
     name: name ?? id,
-    reasoning: false,
-    input: ["text", "image"],
-    cost: {
+    reasoning: metadata?.reasoning ?? false,
+    input: metadata?.input ?? ["text", "image"],
+    cost: metadata?.cost ?? {
       input: 0,
       output: 0,
       cacheRead: 0,
       cacheWrite: 0,
     },
-    contextWindow: 200000,
-    maxTokens: 8192,
-    compat: {
+    contextWindow: metadata?.contextWindow ?? 200000,
+    maxTokens: metadata?.maxTokens ?? 8192,
+    ...(metadata?.thinking ? { thinking: metadata.thinking } : {}),
+    compat: metadata?.compat ?? {
       supportsStore: false,
     },
   };
@@ -138,6 +144,7 @@ function compileModelsConfig(
         buildModelEntry(
           buildProviderRuntimeModelId(descriptor, model.id),
           model.name,
+          model,
         ),
       ),
     };

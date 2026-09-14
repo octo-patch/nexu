@@ -31,7 +31,7 @@ export const providerSecretInputSchema = z.union([
   providerSecretRefSchema,
 ]);
 
-export const modelProviderModelInputSchema = z.enum(["text", "image"]);
+export const modelProviderModelInputSchema = z.enum(["text", "image", "video"]);
 
 export const modelProviderModelCostSchema = z.object({
   input: z.number(),
@@ -46,6 +46,7 @@ export const modelProviderModelEntrySchema = z.object({
   api: modelApiSchema.optional(),
   reasoning: z.boolean().default(false),
   input: z.array(modelProviderModelInputSchema).default(["text"]),
+  thinking: z.array(z.string().min(1)).optional(),
   cost: modelProviderModelCostSchema.default({
     input: 0,
     output: 0,

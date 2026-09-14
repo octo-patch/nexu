@@ -2622,7 +2622,8 @@ export type GetApiV1ModelProvidersConfigResponses = {
                         name: string;
                         api?: 'openai-completions' | 'openai-responses' | 'openai-codex-responses' | 'anthropic-messages' | 'google-generative-ai' | 'github-copilot' | 'bedrock-converse-stream' | 'ollama';
                         reasoning?: boolean;
-                        input?: Array<'text' | 'image'>;
+                        input?: Array<'text' | 'image' | 'video'>;
+                        thinking?: Array<string>;
                         cost?: {
                             input: number;
                             output: number;
@@ -2688,7 +2689,8 @@ export type PutApiV1ModelProvidersConfigData = {
                     name: string;
                     api?: 'openai-completions' | 'openai-responses' | 'openai-codex-responses' | 'anthropic-messages' | 'google-generative-ai' | 'github-copilot' | 'bedrock-converse-stream' | 'ollama';
                     reasoning?: boolean;
-                    input?: Array<'text' | 'image'>;
+                    input?: Array<'text' | 'image' | 'video'>;
+                    thinking?: Array<string>;
                     cost?: {
                         input: number;
                         output: number;
@@ -2758,7 +2760,8 @@ export type PutApiV1ModelProvidersConfigResponses = {
                         name: string;
                         api?: 'openai-completions' | 'openai-responses' | 'openai-codex-responses' | 'anthropic-messages' | 'google-generative-ai' | 'github-copilot' | 'bedrock-converse-stream' | 'ollama';
                         reasoning?: boolean;
-                        input?: Array<'text' | 'image'>;
+                        input?: Array<'text' | 'image' | 'video'>;
+                        thinking?: Array<string>;
                         cost?: {
                             input: number;
                             output: number;

@@ -706,6 +706,59 @@ describe("compileOpenClawConfig", () => {
     );
   });
 
+  it("preserves bundled MiniMax model metadata in the runtime config", () => {
+    const result = compileOpenClawConfig(
+      createConfig({
+        providers: [],
+        models: {
+          mode: "merge",
+          providers: {
+            minimax: {
+              enabled: true,
+              auth: "api-key",
+              apiKey: "test-key",
+              baseUrl: "https://api.minimax.io/anthropic",
+              models: [],
+            },
+          },
+        },
+        desktop: {},
+      }),
+      createEnv(),
+    );
+
+    expect(result.models?.providers.minimax?.models).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "MiniMax-M3",
+          reasoning: true,
+          input: ["text", "image", "video"],
+          thinking: ["adaptive", "disabled"],
+          contextWindow: 1_000_000,
+          cost: {
+            input: 0.6,
+            output: 2.4,
+            cacheRead: 0.12,
+            cacheWrite: 0,
+          },
+        }),
+        expect.objectContaining({
+          id: "MiniMax-M2.7",
+          reasoning: true,
+          input: ["text"],
+          thinking: ["always_on"],
+          contextWindow: 204_800,
+          cost: {
+            input: 0.3,
+            output: 1.2,
+            cacheRead: 0.06,
+            cacheWrite: 0.375,
+          },
+        }),
+      ]),
+    );
+  });
+
   it("compiles canonical custom provider instances with deterministic runtime keys", () => {
     const now = new Date().toISOString();
     const result = compileOpenClawConfig(

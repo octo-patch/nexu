@@ -1,10 +1,44 @@
+import type { ModelProviderModelEntry } from "../schemas/model-provider-config.js";
 import type {
   CustomProviderProtocolFamily,
   ProviderRegistryEntry,
   ProviderUiMetadata,
 } from "./provider-types.js";
 
+type BundledProviderModel = Pick<ModelProviderModelEntry, "id" | "name"> &
+  Partial<Omit<ModelProviderModelEntry, "id" | "name">>;
+
 const bundledProviderModelsById = {
+  minimax: [
+    {
+      id: "MiniMax-M3",
+      name: "MiniMax-M3",
+      reasoning: true,
+      input: ["text", "image", "video"],
+      thinking: ["adaptive", "disabled"],
+      cost: {
+        input: 0.6,
+        output: 2.4,
+        cacheRead: 0.12,
+        cacheWrite: 0,
+      },
+      contextWindow: 1_000_000,
+    },
+    {
+      id: "MiniMax-M2.7",
+      name: "MiniMax-M2.7",
+      reasoning: true,
+      input: ["text"],
+      thinking: ["always_on"],
+      cost: {
+        input: 0.3,
+        output: 1.2,
+        cacheRead: 0.06,
+        cacheWrite: 0.375,
+      },
+      contextWindow: 204_800,
+    },
+  ],
   xiaomi: [
     {
       id: "mimo-v2-flash",
@@ -19,7 +53,7 @@ const bundledProviderModelsById = {
       name: "Xiaomi MiMo V2 Omni",
     },
   ],
-} as const;
+} satisfies Record<string, readonly BundledProviderModel[]>;
 
 const providerRegistryEntries = [
   {
@@ -754,7 +788,7 @@ export function getProviderRuntimePolicy(providerId: string): {
 
 export function getBundledProviderModels(
   providerId: string,
-): Array<{ id: string; name: string }> {
+): Array<BundledProviderModel> {
   const normalizedProviderId = normalizeProviderId(providerId);
   if (!normalizedProviderId) {
     return [];

@@ -1,5 +1,6 @@
 import {
   buildCustomProviderKey,
+  getBundledProviderModels,
   getDefaultProviderBaseUrls,
   getProviderAliasCandidates,
   getProviderRuntimePolicy,
@@ -60,6 +61,36 @@ describe("model provider registry", () => {
       apiKind: "anthropic-messages",
       requiresOauthRegion: true,
     });
+    expect(getBundledProviderModels("minimax")).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "MiniMax-M3",
+          reasoning: true,
+          input: ["text", "image", "video"],
+          thinking: ["adaptive", "disabled"],
+          contextWindow: 1_000_000,
+          cost: {
+            input: 0.6,
+            output: 2.4,
+            cacheRead: 0.12,
+            cacheWrite: 0,
+          },
+        }),
+        expect.objectContaining({
+          id: "MiniMax-M2.7",
+          reasoning: true,
+          input: ["text"],
+          thinking: ["always_on"],
+          contextWindow: 204_800,
+          cost: {
+            input: 0.3,
+            output: 1.2,
+            cacheRead: 0.06,
+            cacheWrite: 0.375,
+          },
+        }),
+      ]),
+    );
     expect(getProviderRuntimePolicy("github-copilot")).toMatchObject({
       canonicalOpenClawId: "github-copilot",
       apiKind: "github-copilot",

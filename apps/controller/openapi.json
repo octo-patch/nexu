@@ -7675,12 +7675,20 @@
                                         "type": "string",
                                         "enum": [
                                           "text",
-                                          "image"
+                                          "image",
+                                          "video"
                                         ]
                                       },
                                       "default": [
                                         "text"
                                       ]
+                                    },
+                                    "thinking": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
                                     },
                                     "cost": {
                                       "type": "object",
@@ -7973,12 +7981,20 @@
                                   "type": "string",
                                   "enum": [
                                     "text",
-                                    "image"
+                                    "image",
+                                    "video"
                                   ]
                                 },
                                 "default": [
                                   "text"
                                 ]
+                              },
+                              "thinking": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
                               },
                               "cost": {
                                 "type": "object",
@@ -8265,12 +8281,20 @@
                                         "type": "string",
                                         "enum": [
                                           "text",
-                                          "image"
+                                          "image",
+                                          "video"
                                         ]
                                       },
                                       "default": [
                                         "text"
                                       ]
+                                    },
+                                    "thinking": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
                                     },
                                     "cost": {
                                       "type": "object",

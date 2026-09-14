@@ -430,6 +430,7 @@ const modelEntrySchema = z.object({
   name: z.string().optional(),
   reasoning: z.boolean().optional(),
   input: z.array(z.string()).optional(),
+  thinking: z.array(z.string()).optional(),
   cost: modelCostSchema.optional(),
   contextWindow: z.number().optional(),
   maxTokens: z.number().optional(),

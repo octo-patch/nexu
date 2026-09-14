@@ -1,5 +1,6 @@
 import {
   type ModelProviderConfig,
+  type ModelProviderModelEntry,
   type PersistedModelsConfig,
   type ProviderSecretInput,
   getBundledProviderModels,
@@ -172,16 +173,20 @@ export function listModelProviderRuntimeDescriptorsFromProviders(
           : getBundledProviderModels(providerId).map((model) => ({
               id: model.id,
               name: model.name,
-              reasoning: false,
-              input: ["text"] as Array<"text" | "image">,
-              cost: {
+              reasoning: model.reasoning ?? false,
+              input: model.input
+                ? [...model.input]
+                : (["text"] as ModelProviderModelEntry["input"]),
+              thinking: model.thinking ? [...model.thinking] : undefined,
+              cost: model.cost ?? {
                 input: 0,
                 output: 0,
                 cacheRead: 0,
                 cacheWrite: 0,
               },
-              contextWindow: 0,
-              maxTokens: 0,
+              contextWindow: model.contextWindow ?? 0,
+              maxTokens: model.maxTokens ?? 0,
+              ...(model.compat ? { compat: model.compat } : {}),
               ...(runtimePolicy.apiKind ? { api: runtimePolicy.apiKind } : {}),
             }));
 
